@@ -9,33 +9,7 @@ import re
 from patchright.async_api import async_playwright, Page, TimeoutError
 from json_manager import read_json
 from excel_add import add_to_excel_new
-
-async def check_addr(page:Page) -> bool:
-    try:
-        await page.wait_for_selector('div[data-marker="Responsive_tablet_desktop"]')
-        await asyncio.sleep(1)
-        addr_name = (await page.locator('div[data-marker="Responsive_tablet_desktop"]').first.text_content()).strip()
-        print(addr_name)
-        if "Львів" in addr_name:
-            return True
-        else:
-            set_b = await set_addr(page)
-            return set_b
-    except TimeoutError as e:
-        print('check_addr -- ', e)
-        return False
-async def set_addr(page:Page) -> bool:
-    try:
-        await page.locator('span[class*="AddressButton"]').first.click() # Вибір адреси
-        await page.locator('li[data-marker="Pickup"]').first.click() # Кнопка самовивозу
-        await page.locator('div[class="SelectStyled__single-value css-r447wv-singleValue"]').nth(0).click() # nth 0 - населений пункт, nth 1 - місце видачі
-        await page.locator('div[id*="react-select-"]', has_text='Львів').click() # Адреса в списку
-        await page.locator('span[class*="Button__text"]', has_text='покуп').click() # Перейти до покупок
-        await page.wait_for_load_state(state="domcontentloaded")
-        return True
-    except TimeoutError as e:
-        print("set_addr -- ",e)
-        return False
+from ashan_set_addr import check_addr
 def clean_p(v):
     if not v or v == '-' or v == 0 or v == '0':
         return '-'
@@ -72,7 +46,7 @@ async def ashan_parsing_one(page: Page, url: str):
         await asyncio.sleep(3)
     else:
         return
-    check_addr_bool = await check_addr(page)
+    check_addr_bool = await check_addr(page, "Львів", "Львів")
     if check_addr_bool == False:
         print('Не вдалося поміняти адресу магазина')
         return False

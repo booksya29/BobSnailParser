@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETIC // 01 — Квантова Нейронна Сингулярність</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f0ff'><polygon points='12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2'/></svg>">
+</head>
+<body>
+
+  <!-- Custom Cursor Follower -->
+  <div class="custom-cursor" id="cursor-dot"></div>
+  <div class="custom-cursor-follower" id="cursor-ring"></div>
+
+  <!-- Background WebGL 3D Raymarching Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Technical Grid Overlay -->
+  <div class="cyber-overlay"></div>
+
+  <div class="viewport-wrapper">
+
+    <!-- Top Floating HUD Navigation -->
+    <header class="hud-navbar">
+      <div class="nav-brand">
+        <span class="brand-glyph">⬡</span>
+        <span class="brand-name">KINETIC.OS</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="#hero">01 // СИНГУЛЯРНІСТЬ</a></li>
+        <li><a class="nav-link" href="#lab">02 // 3D ЛАБОРАТОРІЯ</a></li>
+        <li><a class="nav-link" href="#matrix">03 // СИНТ-МАТРИЦЯ</a></li>
+        <li><a class="nav-link" href="#specs">04 // КОНФІГУРАТОР</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="hud-status-pill">
+          <span class="status-dot"></span>
+          <span>КВАНТОВИЙ СТАН: СТАБІЛЬНИЙ</span>
+        </div>
+
+        <button class="btn-hud" id="ambient-btn" title="Увімкнути кібернетичний саундскейп">
+          <span id="ambient-icon">🔊</span>
+          <span id="ambient-text">ЗВУК</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Monumental Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-tag">
+        <span>/// КВАНТОВА ОБЧИСЛЮВАЛЬНА АРХІТЕКТУРА</span>
+      </div>
+
+      <h1 class="hero-title">
+        НЕЙРОННА<br>
+        <span>СИНГУЛЯРНІСТЬ</span>
+      </h1>
+
+      <p class="hero-description">
+        Просторовий інтерфейс нового покоління. Апаратний фотонний рендеринг у реальному часі, кінетична деформація багатовимірних полів та повний контроль простору.
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn-primary" id="explore-btn">
+          <span>ДОСЛІДИТИ ЯДРО</span>
+          <span>→</span>
+        </button>
+        <button class="btn-secondary" id="scroll-specs-btn">
+          СПЕЦИФІКАЦІЯ
+        </button>
+      </div>
+
+      <!-- 3D Object Interactive Dock -->
+      <div class="object-controls-dock" id="lab">
+        <div class="controls-row">
+          <span class="controls-label">Форма:</span>
+          <button class="pill-choice active" data-shape="0">● Квантове Ядро</button>
+          <button class="pill-choice" data-shape="1">◎ Тор-Вортекс</button>
+          <button class="pill-choice" data-shape="2">◆ Кібер-Кристал</button>
+          <button class="pill-choice" data-shape="3">⬡ Гіперкуб</button>
+        </div>
+
+        <div class="controls-row">
+          <span class="controls-label">Спектр:</span>
+          <button class="pill-choice active" data-palette="0" style="color: #00f0ff;">Ціан</button>
+          <button class="pill-choice" data-palette="1" style="color: #b026ff;">Неон</button>
+          <button class="pill-choice" data-palette="2" style="color: #00ff88;">Смарагд</button>
+          <button class="pill-choice" data-palette="3" style="color: #ffaa00;">Плазма</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry Ticker -->
+    <div class="telemetry-ticker">
+      <div>ТАКТОВА ЧАСТОТА: <strong>4.8 THz</strong></div>
+      <div>ТЕМПЕРАТУРА: <strong>0.04 K</strong></div>
+      <div>ЕНЕРГІЯ ЯДРА: <strong>99.4%</strong></div>
+      <div>ШВИДКОДІЯ: <strong id="fps-display">60 FPS</strong></div>
+      <div>ПОЛОЖЕННЯ МИШІ: <strong id="coords-display">0.00 / 0.00</strong></div>
+    </div>
+
+    <!-- Bento Grid Showcase Section -->
+    <section class="section-wrapper" id="matrix">
+      <div class="section-header">
+        <div class="section-label">/// 03 МОДУЛЬНА СИСТЕМА</div>
+        <h2 class="section-title">КІНЕТИЧНІ ТЕХНОЛОГІЇ</h2>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Card 1: Interactive 8-Pad Synth Matrix -->
+        <div class="bento-card col-8">
+          <div class="card-top">
+            <span class="card-num">[ 01 // СИНТ-МАТРИЦЯ ]</span>
+            <span class="card-badge">Web Audio Synth</span>
+          </div>
+          <h3 class="card-title">Голографічний Звуковий Інтерфейс</h3>
+          <p class="card-desc">
+            Натискайте на пади мишею або клавішами <kbd>1</kbd>–<kbd>8</kbd> на клавіатурі для синтезу гармонійних квантових частот.
+          </p>
+
+          <div class="synth-matrix-grid">
+            <div class="synth-pad" data-pad="0"><span class="pad-key">1</span><span class="pad-freq">146 Hz</span></div>
+            <div class="synth-pad" data-pad="1"><span class="pad-key">2</span><span class="pad-freq">174 Hz</span></div>
+            <div class="synth-pad" data-pad="2"><span class="pad-key">3</span><span class="pad-freq">196 Hz</span></div>
+            <div class="synth-pad" data-pad="3"><span class="pad-key">4</span><span class="pad-freq">220 Hz</span></div>
+            <div class="synth-pad" data-pad="4"><span class="pad-key">5</span><span class="pad-freq">261 Hz</span></div>
+            <div class="synth-pad" data-pad="5"><span class="pad-key">6</span><span class="pad-freq">293 Hz</span></div>
+            <div class="synth-pad" data-pad="6"><span class="pad-key">7</span><span class="pad-freq">349 Hz</span></div>
+            <div class="synth-pad" data-pad="7"><span class="pad-key">8</span><span class="pad-freq">440 Hz</span></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Live Quantum Telemetry Waveform -->
+        <div class="bento-card col-4">
+          <div class="card-top">
+            <span class="card-num">[ 02 // ОСЦИЛОГРАФ ]</span>
+            <span class="card-badge">Live Feed</span>
+          </div>
+          <h3 class="card-title">Квантовий Потік</h3>
+          <p class="card-desc">Моніторинг гармонік та фазового зсуву поля.</p>
+
+          <div class="telemetry-chart-container">
+            <canvas id="chart-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Card 3: Interactive 3D Hologram Tilt -->
+        <div class="bento-card col-6">
+          <div class="card-top">
+            <span class="card-num">[ 03 // ВІЗУАЛІЗАЦІЯ ]</span>
+            <span class="card-badge">Raymarching</span>
+          </div>
+          <h3 class="card-title">Просторовий 3D-Рендеринг</h3>
+          <p class="card-desc">
+            Пряме керування об'єктом: затисніть ліву кнопку миші на фоні та перетягуйте, щоб обертати квантове тіло в 3D просторі з фізичною інерцією. Клік генерує силову хвилю.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--neon-cyan); margin-top: auto;">
+            ✦ ПІДТРИМКА 120 FPS // АПАРАТНИЙ ШЕЙДЕР
+          </div>
+        </div>
+
+        <!-- Card 4: Configurator Builder -->
+        <div class="bento-card col-6" id="specs">
+          <div class="card-top">
+            <span class="card-num">[ 04 // КОНФІГУРАТОР ]</span>
+            <span class="card-badge">Custom Spec</span>
+          </div>
+          <h3 class="card-title">Збірка Квантової Системи</h3>
+          <p class="card-desc">Оберіть рівень обчислювальної потужності ядра:</p>
+
+          <div class="configurator-table">
+            <div class="config-item">
+              <div class="config-info">
+                <h4>Фотонний Процесор</h4>
+                <p>Нейронні топологічні матриці</p>
+              </div>
+              <select class="config-select" id="cpu-select">
+                <option value="12000">K-16 (16 Ядер) — $12,000</option>
+                <option value="24000" selected>K-64 Quantum Extreme — $24,000</option>
+                <option value="48000">K-128 Singularity Edition — $48,000</option>
+              </select>
+            </div>
+
+            <div class="config-item">
+              <div class="config-info">
+                <h4>Квантова Пам'ять</h4>
+                <p>Надпровідна оперативна шина</p>
+              </div>
+              <select class="config-select" id="ram-select">
+                <option value="4000">256 TB/s Q-RAM — $4,000</option>
+                <option value="8000" selected>1 PB/s Photonic Link — $8,000</option>
+                <option value="16000">4 PB/s Infinite Bus — $16,000</option>
+              </select>
+            </div>
+
+            <div class="config-total-row">
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim);">ПІДСУМКОВА ВАРТІСТЬ:</span>
+              <span class="total-price" id="total-price">$32,000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Footer -->
+    <footer class="hud-footer">
+      <div class="footer-left">
+        <span>⬡ KINETIC SYSTEM ARCHITECTURE</span>
+        <span>BUILD // 2026.10</span>
+      </div>
+      <div>
+        <span>STATUS: ALL SYSTEMS NOMINAL</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="sfx.js"></script>
+  <script src="webgl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

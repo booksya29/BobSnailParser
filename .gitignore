@@ -19,3 +19,17 @@ finalize_with_browser.py
 create_dist_zip.py
 package_zip.py
 release/
+BobSnailRealese/
+storage_state.json
+Моніторинг АТБ.xlsx
+Моніторинг.xlsx
+user_test_results.xlsx
+pyproject.toml
+data.xlsx
+BobSnailParser.spec
+BobSnailParser.zip
+build-error.log
+build-output.log
+build.bat
+build.py
+config_dialog.py

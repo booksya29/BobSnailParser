@@ -6,31 +6,8 @@ import re
 from patchright.async_api import async_playwright, Page, TimeoutError
 from json_manager import add_json, read_json
 from excel_add import add_to_excel_new
+from silpo_select_addr import select_addr
 
-
-async def select_addr(page:Page):
-    await asyncio.sleep(1.5)
-    addr_name = (await page.locator('div[class="header-delivery__body"]').text_content()).strip()
-    print(addr_name)
-    if 'Кульпарківська' in addr_name:
-        return True
-    await page.locator('button[class="header-delivery"]').click()
-    await page.get_by_label('Самовивіз').click()
-    try:
-        await page.locator('i[class="ecomui-icon-cancel-circle icon"]').click()
-    except:
-        pass
-    try:
-        await page.locator('div[class*="search-input"]').first.click(timeout=2000)
-    except:
-        pass
-    await asyncio.sleep(1)
-    await page.locator('button[autotestid="\'search-suggestions__item\'"]', has_text = 'Львів').click(timeout=3000,click_count=2)
-    await asyncio.sleep(1)
-    await page.locator('div[data-autotestid="search-branch"]').click(timeout=3000, click_count=2)
-    await asyncio.sleep(1)
-    await page.locator('button[class*="search-suggestions__item ft-w-full"]', has_text='Кульпарківська').click(timeout=3000, click_count=2)
-    await page.locator('button[data-autotestid="self-delivery-submit-btn"]').click(timeout=3000)
 def clean_p(v):
     if not v or v == '-' or v == 0 or v == '0':
         return '-'
@@ -63,7 +40,7 @@ async def silpo_parsing_one(page: Page, url: str):
         await asyncio.sleep(3)
     else:
         return
-    await select_addr(page)
+    await select_addr(page, 'Львів', "Кульпарківська")
     # 1. Hydrate Title (up to 6s)
     product_name = '-'
     for _ in range(30):

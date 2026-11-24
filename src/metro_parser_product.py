@@ -112,7 +112,7 @@ async def metro_parsing_one(page: Page, url: str):
         pass
 
     try: 
-        id = await page.locator('div[class*="articlenumber"]').text_content()
+        id = await page.locator('div[class*="articlenumber"]').first.text_content()
     except TimeoutError:
         id = '-'
     data = {
