@@ -3,7 +3,12 @@ import re
 from excel_add import add_to_excel
 from json_manager import read_json
 from patchright.async_api import Page, TimeoutError, async_playwright
+from src.MainParser import ProductParser
 
+
+class AshanParser(ProductParser):
+    def __init__():
+        super().__init__()
 def clean_p(v):
     if not v or v == '-' or v == 0 or v == '0':
         return '-'
@@ -28,6 +33,7 @@ async def check_in_stock(page: Page) -> bool:
     except Exception as e:
         print(e)
         return False
+
 async def ashan_parsing_one(page: Page, url: str):
     for _ in range(3):
         try:

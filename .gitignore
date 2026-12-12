@@ -33,3 +33,4 @@ build-output.log
 build.bat
 build.py
 config_dialog.py
+storage_state

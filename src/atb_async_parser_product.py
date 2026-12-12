@@ -86,7 +86,6 @@ async def atb_parsing(page: Page, url_not_sep: str):
         return
 
     await select_addr(page, addr)
-    # 1. Hydrate Title (up to 6s)
     product_name = '-'
     for _ in range(30):
         try:
