@@ -1,17 +1,19 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser, NovusParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser, NovusParser, SilpoParser
 
 
-async def parsing_product_template(template_class, correct_data:OneRow):
+async def parsing_product_template(template_class, correct_data:OneRow, *args, is_id:bool = 1):
     async with async_playwright() as pw:
             bw = await pw.chromium.launch(headless=False)
             page = await bw.new_page()
             parser:ProductParser = template_class()
             data = await parser.parsing_one(page, correct_data.url)
             data:OneRow = OneRow.model_validate(data)
-            assert data.id != "-" and data.price != "-" and data.name != "-"
+            assert data.name != "-" and data.price != "-" 
+            if is_id:
+                assert data.id != "-"
 
 
 
@@ -62,3 +64,11 @@ async def test_metro_one(correct_data):
 @pytest.mark.asyncio
 async def test_novus_one(correct_data):
       await parsing_product_template(NovusParser, correct_data)
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://silpo.ua/product/piure-gerber-iabluko-morkva-garbuz-931700"),
+    ])
+@pytest.mark.asyncio
+async def test_silpo_one(correct_data):
+      await parsing_product_template(SilpoParser, correct_data, is_id=False)

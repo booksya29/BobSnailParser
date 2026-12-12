@@ -6,3 +6,4 @@ from .fora_parser_product import ForaParser
 from .fozzy_parser_product import FozzyParser
 from .metro_parser_product import MetroParser
 from .novus_parser_product import NovusParser
+from .silpo_parser_product import SilpoParser
