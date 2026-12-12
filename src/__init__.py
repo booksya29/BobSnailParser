@@ -2,3 +2,4 @@ from .ashan_parser_product import AshanParser
 from .schemas.row_in_table import OneRow
 from .MainParser import ProductParser
 from .atb_async_parser_product import AtbParser
+from .fora_parser_product import ForaParser

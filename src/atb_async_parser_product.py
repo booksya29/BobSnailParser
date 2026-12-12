@@ -146,7 +146,7 @@ class AtbParser(ProductParser):
             'id':id.strip()
         }
         await add_to_excel(data_row)
-        print(data_row)
+        return (data_row)
 
     async def parsing_all(self, page: Page, on_progress=None):
         url_list = await read_json('atb.json')

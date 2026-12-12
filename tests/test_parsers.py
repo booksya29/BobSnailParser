@@ -1,7 +1,7 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser
 
 
 async def parsing_product_template(template_class, correct_data:OneRow):
@@ -29,4 +29,14 @@ async def test_ashan_one(correct_data):
 @pytest.mark.asyncio
 async def test_atb_one(correct_data):
       await parsing_product_template(AtbParser, correct_data)
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://fora.ua/product/voda-mineralna-borjomi-sylnogazovana-sklo-1008"),
+    ])
+@pytest.mark.asyncio
+async def test_fora_one(correct_data):
+      await parsing_product_template(ForaParser, correct_data)
+
+
 
