@@ -1,7 +1,7 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser, NovusParser, SilpoParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser, NovusParser, SilpoParser, TavriaParser, VarusParser
 
 
 async def parsing_product_template(template_class, correct_data:OneRow, *args, is_id:bool = 1):
@@ -72,3 +72,22 @@ async def test_novus_one(correct_data):
 @pytest.mark.asyncio
 async def test_silpo_one(correct_data):
       await parsing_product_template(SilpoParser, correct_data, is_id=False)
+
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://www.tavriav.ua/p/%D1%86%D1%83%D0%BA%D0%B5%D1%80%D0%BA%D0%B8-%D1%80%D0%B0%D0%B2%D0%BB%D0%B8%D0%BA-%D0%B1%D0%BE%D0%B1-%D1%8F%D0%B1%D0%BB%D1%83%D0%BA%D0%BE-30-%D0%B3-1574881"),
+    ])
+@pytest.mark.asyncio
+async def test_tavria_one(correct_data):
+      await parsing_product_template(TavriaParser, correct_data, is_id=False)
+
+
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://varus.ua/morozivo-holdi-mango-3d-65-g"),
+    ])
+@pytest.mark.asyncio
+async def test_varus_one(correct_data):
+      await parsing_product_template(VarusParser, correct_data, is_id=False)
