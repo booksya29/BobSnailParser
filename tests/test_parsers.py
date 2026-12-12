@@ -1,7 +1,7 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser
 
 
 async def parsing_product_template(template_class, correct_data:OneRow):
@@ -45,4 +45,12 @@ async def test_fora_one(correct_data):
 @pytest.mark.asyncio
 async def test_fozzy_one(correct_data):
       await parsing_product_template(FozzyParser, correct_data)
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://shop.metro.ua/shop/pv/BTY-X382554/0032/0021/Bob-Snail-%D0%9F%D1%8E%D1%80%D0%B5-%D0%91%D0%B0%D0%BD%D0%B0%D0%BD-%D1%87%D0%BE%D1%80%D0%BD%D0%B0-%D1%81%D0%BC%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0-%D1%84%D1%80%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D0%BE-%D1%8F%D0%B3%D1%96%D0%B4%D0%BD%D0%B5-120%D0%B3"),
+    ])
+@pytest.mark.asyncio
+async def test_metro_one(correct_data):
+      await parsing_product_template(MetroParser, correct_data)
 
