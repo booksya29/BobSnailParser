@@ -1,7 +1,7 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser
 
 
 async def parsing_product_template(template_class, correct_data:OneRow):
@@ -39,4 +39,10 @@ async def test_fora_one(correct_data):
       await parsing_product_template(ForaParser, correct_data)
 
 
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://fozzyshop.ua/avtokhimiya/879248-polirol-d-paneli-pryl-turtlewax-freshshine-novavt.html"),
+    ])
+@pytest.mark.asyncio
+async def test_fozzy_one(correct_data):
+      await parsing_product_template(FozzyParser, correct_data)
 
