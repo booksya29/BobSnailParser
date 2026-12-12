@@ -128,7 +128,7 @@ class ForaParser(ProductParser):
         total = len(data)
         for i, item in enumerate(data, start=1):
             try:
-                await fora_parsing_one(page, item)
+                await self.parsing_one(page, item)
             except Exception as e:
                 print(f"Error parsing Fora item {item}: {e}")
             if on_progress:
