@@ -138,7 +138,7 @@ class AshanAddrParser(ProductParser):
             print(f"Помилка пошуку кнопки 'Додати до корзини'. --- {page.url}")
             return False
 
-    async def ashan_parsing_all(page: Page, on_progress=None):
+    async def ashan_parsing_all(self, page: Page, on_progress=None):
         data = await read_json('ashan_banderu.json')
         if not data:
             if on_progress:
