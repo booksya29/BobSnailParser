@@ -9,3 +9,9 @@ from .novus_parser_product import NovusParser
 from .silpo_parser_product import SilpoParser
 from .tavria_parser_product import TavriaParser
 from .varus_parser_product import VarusParser
+
+
+from .new_tab.Ashan.ashan_banderu import AshanBenderuParser
+from .new_tab.Ashan.ashan_dnipro import AshanDniproParser
+from .new_tab.Ashan.ashan_lviv import AshanLvivParser
+from .new_tab.Ashan.ashan_odesa import AshanOdesaParser
