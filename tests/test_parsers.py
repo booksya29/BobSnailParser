@@ -1,7 +1,7 @@
 import pytest
 
 from patchright.async_api import async_playwright
-from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser
+from src import OneRow, AshanParser, ProductParser, AtbParser, ForaParser, FozzyParser, MetroParser, NovusParser
 
 
 async def parsing_product_template(template_class, correct_data:OneRow):
@@ -54,3 +54,11 @@ async def test_fozzy_one(correct_data):
 async def test_metro_one(correct_data):
       await parsing_product_template(MetroParser, correct_data)
 
+
+
+@pytest.mark.parametrize("correct_data",[
+    OneRow(url="https://novus.zakaz.ua/uk/products/tsukerka-100g-ukrayina--04820219346524/"),
+    ])
+@pytest.mark.asyncio
+async def test_novus_one(correct_data):
+      await parsing_product_template(NovusParser, correct_data)

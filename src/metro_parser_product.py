@@ -127,7 +127,7 @@ class MetroParser(ProductParser):
         total = len(data)
         for i, item in enumerate(data, start=1):
             try:
-                await metro_parsing_one(page, item)
+                await self.parsing_one(page, item)
             except Exception as e:
                 print(f"Error parsing Metro item {item}: {e}")
             if on_progress:
