@@ -18,3 +18,7 @@ from .new_tab.Ashan.ashan_odesa import AshanOdesaParser
 
 from .new_tab.atb.atb_dnipro import AtbDniproZoryanaParser
 from .new_tab.atb.atb_kyiv import AtbKyivParser
+
+from.new_tab.silpo.silpo_dnipro import SilpoDniproParser
+from.new_tab.silpo.silpo_kyiv import SilpoKyivParser
+from.new_tab.silpo.silpo_lviv import SilpoLvivParser

@@ -1,6 +1,6 @@
 from patchright.async_api import async_playwright
 import pytest
-from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser
+from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser, SilpoDniproParser, SilpoKyivParser, SilpoLvivParser
 from src import OneRow
 
 
@@ -74,4 +74,29 @@ class TestAtb():
         (AtbKyivParser, "https://www.atbmarket.com/product/krabovi-palicki-05-kg-svoa-linia-oholodzeni-petilen-akvafrost")
     ])
     async def test_atb_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+
+class TestSilpo():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (SilpoDniproParser, "https://silpo.ua/product/piure-gerber-iabluko-morkva-garbuz-931700")
+    ])
+    async def test_silpo_dnipro(parser_cls, url):
+        await parser_template(parser_cls, url)
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (SilpoKyivParser, "https://silpo.ua/product/piure-gerber-iabluko-morkva-garbuz-931700")
+    ])
+    async def test_silpo_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (SilpoLvivParser, "https://silpo.ua/product/piure-gerber-iabluko-morkva-garbuz-931700")
+    ])
+    async def test_silpo_lviv(parser_cls, url):
         await parser_template(parser_cls, url)
