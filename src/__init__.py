@@ -15,3 +15,6 @@ from .new_tab.Ashan.ashan_banderu import AshanBenderuParser
 from .new_tab.Ashan.ashan_dnipro import AshanDniproParser
 from .new_tab.Ashan.ashan_lviv import AshanLvivParser
 from .new_tab.Ashan.ashan_odesa import AshanOdesaParser
+
+from .new_tab.atb.atb_dnipro import AtbDniproZoryanaParser
+from .new_tab.atb.atb_kyiv import AtbKyivParser

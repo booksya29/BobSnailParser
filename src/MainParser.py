@@ -31,3 +31,37 @@ class ProductParser:
         """
         Парсить всі продукти з конфіга
         """
+    async def check_in_stock(self, page) -> bool:
+        try:
+            res = await page.evaluate('''() => {
+                const titleTop = document.querySelector('h1')?.getBoundingClientRect().top ?? 0;
+                const isProductArea = el => {
+                    const r = el.getBoundingClientRect();
+                    return r.width > 0 && r.height > 0 && r.top >= titleTop - 100 && r.top <= titleTop + 1200;
+                };
+                const text = Array.from(document.querySelectorAll(
+                    'button, [role="alert"], [class*="stock"], [class*="available"]'
+                )).filter(isProductArea).map(el => el.innerText || '').join(' ').toLowerCase();
+                const markers = [
+                    'немає в наявності',
+                    'немає на складі',
+                    'товар закінчився',
+                    'цей товар закінчився',
+                    'закінчився',
+                    'повідомити про наявність',
+                    'повідомити, коли з’явиться',
+                    'повідомити коли з’явиться',
+                    'тимчасово відсутній'
+                ];
+                for (const m of markers) {
+                    if (text.includes(m)) return false;
+                }
+                const outEl = Array.from(document.querySelectorAll(
+                    '[data-marker*="Out of Stock"], [data-marker*="outOfStock"], .out-of-stock, [class*="not-available"]'
+                )).find(isProductArea);
+                if (outEl) return false;
+                return true;
+            }''')
+            return bool(res)
+        except Exception:
+            return True

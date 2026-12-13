@@ -1,7 +1,14 @@
 from patchright.async_api import async_playwright
 import pytest
-from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser
+from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser
 from src import OneRow
+
+
+addr_dict = {
+    '1':'вул. Григоровича-Барського, 1',
+    '2':"вул. Лук'яненка Левка, буд. 21/2-прим.(гр.пр.)102,1",
+    '3':"просп. Оболонський, 52 а"
+    }
 
 async def parser_template(parser_cls, url, is_id:bool = True):
     async with async_playwright() as pw:
@@ -48,4 +55,23 @@ class TestAshan():
         (AshanOdesaParser, "https://auchan.zakaz.ua/uk/products/ukrayina--04820219344254/")
     ])
     async def test_ashan_odesa(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+
+class TestAtb():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (AtbDniproZoryanaParser, "https://www.atbmarket.com/product/krabovi-palicki-05-kg-svoa-linia-oholodzeni-petilen-akvafrost")
+    ])
+    async def test_atb_dnipro(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (AtbKyivParser, "https://www.atbmarket.com/product/krabovi-palicki-05-kg-svoa-linia-oholodzeni-petilen-akvafrost")
+    ])
+    async def test_atb_kyiv(parser_cls, url):
         await parser_template(parser_cls, url)

@@ -1,11 +1,18 @@
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
-import asyncio
-import re
-from excel_add import add_to_excel_new
-from patchright.async_api import Page, TimeoutError, async_playwright
-from json_manager import read_json
+# import asyncio
+# import re
+# from excel_add import add_to_excel_new
+# from patchright.async_api import Page, TimeoutError, async_playwright
+# from json_manager import read_json
+from .AtbParser import AtbAddrParser
+
+
+class AtbKyivParser(AtbAddrParser):
+    async def parsing_one(self, page, url):
+        return await self.parsing_template_one(page, url, "Київ", "Рудницького, 14")
+
 addr_dict = {
     '1':'вул. Григоровича-Барського, 1',
     '2':"вул. Лук'яненка Левка, буд. 21/2-прим.(гр.пр.)102,1",
