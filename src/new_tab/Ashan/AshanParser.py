@@ -39,7 +39,7 @@ class AshanAddrParser(ProductParser):
             print("set_addr -- ",e)
             return False
 
-    async def ashan_parsing_one(self, page: Page, url: str, city, addr):
+    async def ashan_parsing_one(self, page: Page, url: str, city, addr, fulladr):
         for _ in range(3):
             try:
                 await page.goto(url, wait_until='domcontentloaded', timeout=30000)
@@ -123,7 +123,7 @@ class AshanAddrParser(ProductParser):
             'producer': self.clean_prod(producer),
             'url': page.url,
             'id':id,
-            'Адреса': 'Київ. Степана Бандери 15А'
+            'Адреса': fulladr
         }
         await add_to_excel_new(data)
         return (data)

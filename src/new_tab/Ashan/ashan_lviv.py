@@ -8,6 +8,5 @@ from .AshanParser import AshanAddrParser
 
 class AshanLvivParser(AshanAddrParser):
     async def parsing_one(self, page, url):
-        a = await self.ashan_parsing_one(page, url, "Львів", "Львів")
-        print(a)
-        return a
+        return await self.ashan_parsing_one(page, url, "Львів", "Львів", "Львів. Сокільники, Стрийська 30")
+        
