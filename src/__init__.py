@@ -22,3 +22,10 @@ from .new_tab.atb.atb_kyiv import AtbKyivParser
 from.new_tab.silpo.silpo_dnipro import SilpoDniproParser
 from.new_tab.silpo.silpo_kyiv import SilpoKyivParser
 from.new_tab.silpo.silpo_lviv import SilpoLvivParser
+
+
+from .new_tab.Metro.dripro_metro import MetroDniproParser
+from .new_tab.Metro.kharkiv_metro import MetroKharkivParser
+from .new_tab.Metro.kyiv_metro import MetroKyivParser
+from .new_tab.Metro.lviv_metro import MetroLvivParser
+from .new_tab.Metro.odesa_metro import MetroOdesaParser

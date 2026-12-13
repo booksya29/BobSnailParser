@@ -1,6 +1,7 @@
 from patchright.async_api import async_playwright
 import pytest
 from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser, SilpoDniproParser, SilpoKyivParser, SilpoLvivParser
+from src import MetroDniproParser, MetroKharkivParser, MetroOdesaParser, MetroLvivParser, MetroKyivParser
 from src import OneRow
 
 
@@ -99,4 +100,45 @@ class TestSilpo():
         (SilpoLvivParser, "https://silpo.ua/product/piure-gerber-iabluko-morkva-garbuz-931700")
     ])
     async def test_silpo_lviv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+class TestMetro():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (MetroDniproParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+    ])
+    async def test_metro_dnipro(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (MetroKharkivParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+    ])
+    async def test_metro_kharkiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (MetroKyivParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+    ])
+    async def test_metro_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (MetroLvivParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+    ])
+    async def test_metro_lviv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (MetroOdesaParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+    ])
+    async def test_metro_odesa(parser_cls, url):
         await parser_template(parser_cls, url)
