@@ -26,7 +26,7 @@ class AtbAddrParser(ProductParser):
         url_list = url.split('&&&')
         return url_list[0], url_list[1]
 
-    async def parsing_template_one(self, page, url: str, city, addr):
+    async def parsing_template_one(self, page, url: str, city, addr, fulladr):
         for _ in range(3):
             try:
                 await page.goto(url, wait_until='domcontentloaded', timeout=30000)
@@ -105,7 +105,7 @@ class AtbAddrParser(ProductParser):
             'producer': self.clean_prod(producer),
             'url': page.url,
             'id':id.strip(),
-            'Адреса': 'Дніпро. Зоряний 3'
+            'Адреса': fulladr
         }
         await add_to_excel_new(data_row)
         return (data_row)

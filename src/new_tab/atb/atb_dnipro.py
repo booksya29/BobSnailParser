@@ -7,4 +7,4 @@ from .AtbParser import AtbAddrParser
 
 class AtbDniproZoryanaParser(AtbAddrParser):
     async def parsing_one(self, page, url):
-        return await self.parsing_template_one(page, url, "Дніпро", "Зоряний")
+        return await self.parsing_template_one(page, url, "Дніпро", "Зоряний", "Дніпро. Зоряний 3")
