@@ -59,7 +59,7 @@ async def test_metro_one(correct_data):
 
 
 @pytest.mark.parametrize("correct_data",[
-    OneRow(url="https://novus.zakaz.ua/uk/products/tsukerka-100g-ukrayina--04820219346524/"),
+    OneRow(url="https://novus.zakaz.ua/uk/products/tsukerka-bob-sneil-60g--04820219340584/"),
     ])
 @pytest.mark.asyncio
 async def test_novus_one(correct_data):

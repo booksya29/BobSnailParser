@@ -1,21 +1,12 @@
-# Дніпро Fozzy (Дніпро) https://fozzyshop.ua/ Дніпро
-import sys
-import threading
-import tkinter as tk
-from tkinter import messagebox
-from PySide6.QtWidgets import QMessageBox
-from pathlib import Path
-sys.path.append(str(Path(__file__).parent.parent))
+from .FozzyParser import FozzyAddrPaser
 
-import asyncio
-import re
-from patchright.async_api import async_playwright, TimeoutError, Page
-from excel_add import add_to_excel_new
-from json_manager import read_json
+class FozzyKyivParser(FozzyAddrPaser):
+    async def parsing_one(self, page, url):
+        return await self.parsing_template_one(page, url, "Київ, Заболотного", "Київ. Заболотного 37")       
 
 
-login_done = False
-login_event = threading.Event()
+# login_done = False
+# login_event = threading.Event()
 
 
 def show_message():
@@ -85,12 +76,12 @@ def clean_prod(v):
 
 async def select_addr(page: Page):
     addr_name = await page.locator('span[class="line line-address"]').nth(1).text_content()
-    if "Дніпро" in addr_name:
+    if "Київ, Заболотного" in addr_name:
         return True
     await page.locator('button[class*="btn btn-delivery"]').first.click()
     await page.locator('div[class*="checkin_selector_block self_pickup"]').click()
     try:
-        await page.locator('div[id="checkin_content_addresses_content"]').locator('div[class*="checkin_address_block"]', has_text='Дніпро').text_content(timeout=2000)
+        await page.locator('div[id="checkin_content_addresses_content"]').locator('div[class*="checkin_address_block"]', has_text='Київ, Заболотного').text_content(timeout=2000)
         print('Знайшов в переліку')
     except:
         print('Не знайшов в переліку')
@@ -98,12 +89,12 @@ async def select_addr(page: Page):
             await page.locator('div[class="checkin_content_addresses_header_add"]').click(timeout=2000)
         except TimeoutError:
             await page.locator('div[class*="checkin_content_addresses_body_add"]').click()
-        await page.locator('div[class="add_address_list js-pickup-address-list"]').get_by_text('Дніпро').click()
+        await page.locator('div[class="add_address_list js-pickup-address-list"]').get_by_text('Київ, Заболотного').click()
         await page.locator('button[class="add_address_button"]').click()
         await page.locator('div[id="timeslots_button_panel"]').click()
         return True
     
-    await page.locator('div[class*="checkin_address_block"]', has_text='Дніпро').click()
+    await page.locator('div[class*="checkin_address_block"]', has_text='Київ, Заболотного').click()
     await page.locator('div[id="checkin_content_addresses_button_block"]', has_text='Продовжити').click()
     
 
@@ -287,7 +278,7 @@ async def fozzy_parsing_one(page: Page, url: str):
         'producer': clean_prod(producer),
         'url': page.url,
         'id': id,
-        'Адреса': 'Дніпро. Маршала Малиновського 2'
+        'Адреса': 'Київ. Заболотного 37'
     }
 
     await add_to_excel_new(data)
@@ -296,7 +287,7 @@ async def fozzy_parsing_one(page: Page, url: str):
 
 
 async def fozzy_parsing_all(page: Page, on_progress=None):
-    data = await read_json('dnipro_fozzy.json')
+    data = await read_json('kyiv_fozzy_zabolotnogo.json')
 
     if not data:
         if on_progress:

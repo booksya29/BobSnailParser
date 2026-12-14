@@ -29,3 +29,10 @@ from .new_tab.Metro.kharkiv_metro import MetroKharkivParser
 from .new_tab.Metro.kyiv_metro import MetroKyivParser
 from .new_tab.Metro.lviv_metro import MetroLvivParser
 from .new_tab.Metro.odesa_metro import MetroOdesaParser
+
+
+from .new_tab.fozzy.dnipro_fozzy import FozzyDniproParser
+from .new_tab.fozzy.kyiv_fozzy_zabolotnogo import FozzyKyivParser
+
+from .new_tab.varus.dnipro_varus_panikahi import VarusDniproParser
+from .new_tab.varus.kyiv_varus_malushka import VarusKyivParser

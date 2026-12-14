@@ -1,9 +1,12 @@
 from patchright.async_api import async_playwright
 import pytest
 from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser, SilpoDniproParser, SilpoKyivParser, SilpoLvivParser
-from src import MetroDniproParser, MetroKharkivParser, MetroOdesaParser, MetroLvivParser, MetroKyivParser
+from src import MetroDniproParser, MetroKharkivParser, MetroOdesaParser, MetroLvivParser, MetroKyivParser, FozzyDniproParser, FozzyKyivParser, VarusDniproParser, VarusKyivParser
 from src import OneRow
 
+from pathlib import Path
+
+context_path = Path(__file__).parent.absolute() / "context_for_test.json"
 
 addr_dict = {
     '1':'вул. Григоровича-Барського, 1',
@@ -13,14 +16,19 @@ addr_dict = {
 
 async def parser_template(parser_cls, url, is_id:bool = True):
     async with async_playwright() as pw:
-        bw = await pw.chromium.launch(headless=False)        
-        page = await bw.new_page()
-        parser = parser_cls()
-        received_data = await parser.parsing_one(page, url)
-        result:OneRow = OneRow.model_validate(received_data)
-        assert result.name != '-' and result.price != "-"
-        if is_id:
-            assert result.id
+        try:
+            bw = await pw.chromium.launch(headless=False)        
+            storage = context_path if context_path.exists() else None
+            context = await bw.new_context(storage_state=storage)
+            page = await context.new_page()
+            parser = parser_cls()
+            received_data = await parser.parsing_one(page, url)
+            result:OneRow = OneRow.model_validate(received_data)
+            assert result.name != '-' and result.price != "-"
+            if is_id:
+                assert result.id
+        finally:
+            await context.storage_state(path = context_path)
 
 
 class TestAshan():
@@ -130,7 +138,7 @@ class TestMetro():
     @staticmethod
     @pytest.mark.asyncio
     @pytest.mark.parametrize("parser_cls, url", [
-        (MetroLvivParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
+        (MetroLvivParser, "https://metro.zakaz.ua/uk/products/file-nasha-riaba--metro28967500000000/")
     ])
     async def test_metro_lviv(parser_cls, url):
         await parser_template(parser_cls, url)
@@ -141,4 +149,45 @@ class TestMetro():
         (MetroOdesaParser, "https://metro.zakaz.ua/uk/products/m-iaso-nasha-riaba--metro28968100000000/")
     ])
     async def test_metro_odesa(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+class TestFozzy():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (FozzyDniproParser, "https://fozzyshop.ua/kvas/923493-kvas-kvas-taras-khlibnyi-z-b.html")
+    ])
+    async def test_fozzy_dnipro(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (FozzyKyivParser, "https://fozzyshop.ua/kvas/923493-kvas-kvas-taras-khlibnyi-z-b.html")
+    ])
+    async def test_fozzy_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+
+
+class TestVarus():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (VarusDniproParser, "https://varus.ua/morozivo-holdi-mango-3d-65-g")
+    ])
+    async def test_varus_dnipro(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (VarusKyivParser, "https://varus.ua/morozivo-holdi-mango-3d-65-g")
+    ])
+    async def test_varus_kyiv(parser_cls, url):
         await parser_template(parser_cls, url)

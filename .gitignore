@@ -34,3 +34,4 @@ build.bat
 build.py
 config_dialog.py
 storage_state
+tests/context_for_test.json
