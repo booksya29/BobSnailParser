@@ -36,3 +36,7 @@ from .new_tab.fozzy.kyiv_fozzy_zabolotnogo import FozzyKyivParser
 
 from .new_tab.varus.dnipro_varus_panikahi import VarusDniproParser
 from .new_tab.varus.kyiv_varus_malushka import VarusKyivParser
+
+from .new_tab.fora.kyiv_fora_berest import ForaKyivParser
+
+from .new_tab.novus.kyiv_novus_zdolbunivska import NovusKyivParser

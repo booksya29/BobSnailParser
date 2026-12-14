@@ -2,6 +2,7 @@ from patchright.async_api import async_playwright
 import pytest
 from src import AshanBenderuParser, AshanDniproParser, AshanLvivParser, AshanOdesaParser, AtbDniproZoryanaParser, AtbKyivParser, SilpoDniproParser, SilpoKyivParser, SilpoLvivParser
 from src import MetroDniproParser, MetroKharkivParser, MetroOdesaParser, MetroLvivParser, MetroKyivParser, FozzyDniproParser, FozzyKyivParser, VarusDniproParser, VarusKyivParser
+from src import ForaKyivParser, NovusKyivParser
 from src import OneRow
 
 from pathlib import Path
@@ -190,4 +191,24 @@ class TestVarus():
         (VarusKyivParser, "https://varus.ua/morozivo-holdi-mango-3d-65-g")
     ])
     async def test_varus_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+class TestFora():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (ForaKyivParser, "https://fora.ua/product/voda-mineralna-borjomi-sylnogazovana-sklo-1008")
+    ])
+    async def test_fora_kyiv(parser_cls, url):
+        await parser_template(parser_cls, url)
+
+
+class TestNovus():
+    @staticmethod
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("parser_cls, url", [
+        (NovusKyivParser, "https://novus.zakaz.ua/uk/products/maslo-bilotserkivske-180g-ukrayina--04820019493565/")
+    ])
+    async def test_novus_kyiv(parser_cls, url):
         await parser_template(parser_cls, url)
